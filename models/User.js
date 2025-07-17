@@ -1,0 +1,23 @@
+const mongoose = require('mongoose');
+const { v4: uuidv4 } = require('uuid');
+
+const userSchema = new mongoose.Schema({
+    _id: { type: String, default: uuidv4 },
+    username: { type: String, required: true, unique: true },
+    phone: { type: String, required: true, unique: true },
+    is_email_verified: { type: Boolean, default: false },
+    is_phone_verified: { type: Boolean, default: false },
+    is_admin: { type: Boolean, default: false },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true },
+    gender: { type: String, default:"male" },
+    age: { type: Number, default:0 },
+    status: { type: Boolean, default: false },
+    current_balance: { type: Number, default: 0.00 },
+    created_at: { type: Date, default: Date.now },
+    updated_at: { type: Date, default: Date.now },
+});
+
+module.exports = mongoose.model('User', userSchema);
+
+//owner: mongoose.Schema.Types.ObjectId
