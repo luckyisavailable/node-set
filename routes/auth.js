@@ -16,11 +16,11 @@ router.post('/signup', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = new User({ username, phone, email, password: hashedPassword });
 
-    await user.save();
-
-    res.status(201).json({ msg: 'User created successfully' });
+    const data=await user.save();
+    const token = jwt.sign({ id: data._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+    res.status(201).json({token, message: 'User created successfully', user: data });
   } catch (err) {
-    res.status(500).json({ msg: 'Server error', error: err.message });
+    res.status(500).json({ message: 'Server error', error: err.message });
   }
 });
 
