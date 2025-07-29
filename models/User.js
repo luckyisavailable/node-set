@@ -5,6 +5,7 @@ const userSchema = new mongoose.Schema({
     _id: { type: String, default: uuidv4 },
     username: { type: String, required: true, unique: true },
     phone: { type: String, required: true, unique: true },
+    profile_image: { type: String },
     is_email_verified: { type: Boolean, default: false },
     is_phone_verified: { type: Boolean, default: false },
     is_admin: { type: Boolean, default: false },

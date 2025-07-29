@@ -27,6 +27,7 @@ router.get('/users/:id',authMiddleware, async (req, res) => {
       email: user.email,
       gender: user.gender,
       age: user.age,
+      profile_image: user.profile_image,
       is_email_verified: user.is_email_verified,
       is_phone_verified: user.is_phone_verified,
       current_balance: user.current_balance,
@@ -42,7 +43,7 @@ router.get('/users/:id',authMiddleware, async (req, res) => {
 
 
 
-
+/** Profile image upload  */
 // Storage config
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -53,20 +54,40 @@ const storage = multer.diskStorage({
     cb(null, `user_${Date.now()}${ext}`); // unique file name
   }
 });
-
 const upload = multer({ storage: storage });
-
 // POST route for image upload
-router.post('/users/upload', upload.single('profileImage'), (req, res) => {
+router.post('/users/upload/:id', authMiddleware, upload.single('profileImage'), async (req, res) => {
+  const userId = req.params.id;
   if (!req.file) {
     return res.status(400).json({ message: 'No file uploaded' });
   }
-
   const imageUrl = `http://localhost:5000/uploads/${req.file.filename}`;
-  res.status(200).json({ message: 'Upload successful', imageUrl });
+  //res.status(200).json({ message: 'Upload successful', imageUrl });
+
+
+  
+  try {
+    const user = await User.findByIdAndUpdate(
+      userId,
+      { profile_image: imageUrl },
+      { new: true }
+    );
+
+    if (!user) return res.status(404).json({ message: 'User not found' });
+
+    res.json({
+      message: 'Upload successful and user updated',
+      user
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server error' });
+  }
+
+
+
+
 });
-
-
 
 
 module.exports = router;
