@@ -4,6 +4,9 @@ const authMiddleware = require('../middleware/auth');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+const multer = require('multer');
+const path = require('path');
+
 const router = express.Router();
 
 // GET /users/:id - Get user by UUID
@@ -35,5 +38,35 @@ router.get('/users/:id',authMiddleware, async (req, res) => {
     res.status(500).json({ msg: 'Server error', error: err.message });
   }
 });
+
+
+
+
+
+// Storage config
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, 'uploads/'); // folder to save
+  },
+  filename: function (req, file, cb) {
+    const ext = path.extname(file.originalname);
+    cb(null, `user_${Date.now()}${ext}`); // unique file name
+  }
+});
+
+const upload = multer({ storage: storage });
+
+// POST route for image upload
+router.post('/users/upload', upload.single('profileImage'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ message: 'No file uploaded' });
+  }
+
+  const imageUrl = `http://localhost:5000/uploads/${req.file.filename}`;
+  res.status(200).json({ message: 'Upload successful', imageUrl });
+});
+
+
+
 
 module.exports = router;
