@@ -10,7 +10,7 @@ const path = require('path');
 const router = express.Router();
 
 // GET /users/:id - Get user by UUID
-router.get('/users/:id',authMiddleware, async (req, res) => {
+router.get('/users/:id', authMiddleware, async (req, res) => {
   const id = req.params.id;
 
   try {
@@ -63,18 +63,13 @@ router.post('/users/upload/:id', authMiddleware, upload.single('profileImage'), 
   }
   const imageUrl = `http://localhost:5000/uploads/${req.file.filename}`;
   //res.status(200).json({ message: 'Upload successful', imageUrl });
-
-
-  
   try {
     const user = await User.findByIdAndUpdate(
       userId,
       { profile_image: imageUrl },
       { new: true }
     );
-
     if (!user) return res.status(404).json({ message: 'User not found' });
-
     res.json({
       message: 'Upload successful and user updated',
       user
@@ -83,10 +78,6 @@ router.post('/users/upload/:id', authMiddleware, upload.single('profileImage'), 
     console.error(err);
     res.status(500).json({ message: 'Server error' });
   }
-
-
-
-
 });
 
 
