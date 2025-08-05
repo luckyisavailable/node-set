@@ -3,6 +3,11 @@ const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
+const categoriesRoutes = require('./routes/categories');
+const productsRoutes = require('./routes/products');
+const couponsRoutes = require('./routes/coupons');
+const ordersRoutes = require('./routes/orders');
+const addressRoutes = require('./routes/address');
 var cors = require('cors')
 
 dotenv.config();
@@ -16,11 +21,16 @@ app.use(express.json());
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api', userRoutes);
+app.use('/api/categories', categoriesRoutes);
+app.use('/api/products', productsRoutes);
+app.use('/api/address', addressRoutes);
+app.use('/api/orders', ordersRoutes);
+app.use('/api/coupons', couponsRoutes);
 app.use('/uploads', express.static('uploads'));
 
 
 app.get('/', (req, res) => {
-    res.send('Hello, world!');
+    res.send('Api server is working fine!');
 });
 
 
