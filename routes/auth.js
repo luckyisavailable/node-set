@@ -7,14 +7,14 @@ const router = express.Router();
 
 // Signup
 router.post('/signup', async (req, res) => {
-  const { username, phone, email, password } = req.body;
+  const { first_name,last_name, phone, email, password } = req.body;
 
   try {
     const existingUser = await User.findOne({ email });
     if (existingUser) return res.status(400).json({ msg: 'Email already in use' });
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const user = new User({ username, phone, email, password: hashedPassword });
+    const user = new User({ first_name,last_name, phone, email, password: hashedPassword });
 
     const data=await user.save();
     const token = jwt.sign({ id: data._id }, process.env.JWT_SECRET, { expiresIn: '1h' });

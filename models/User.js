@@ -1,7 +1,8 @@
 const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema({
-    username: { type: String, required: true, unique: true },
+    first_name: { type: String, required: true },
+    last_name: { type: String, required: true },
     phone: { type: String, required: true, unique: true },
     profile_image: { type: String },
     is_email_verified: { type: Boolean, default: false },
@@ -12,7 +13,7 @@ const userSchema = new mongoose.Schema({
     gender: { type: String, default:"male" },
     age: { type: Number, default:0 },
     status: { type: Boolean, default: false },
-    current_balance: { type: Number, default: 0.00 },
+    current_balance: { type: Number, default: 0.00 }, 
     created_at: { type: Date, default: Date.now },
     updated_at: { type: Date, default: Date.now },
 });
