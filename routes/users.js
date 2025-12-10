@@ -10,6 +10,25 @@ const path = require('path');
 const router = express.Router();
 
 // GET /users/:id - Get user by UUID
+router.get('/users', authMiddleware, async (req, res) => {
+  const id = req.params.id;
+
+  try {
+    const users = await User.find();
+
+    if (!users) {
+      return res.status(404).json({ msg: 'User not found' });
+    }
+
+    res.json({users});
+  } catch (err) {
+    res.status(500).json({ msg: 'Server error', error: err.message });
+  }
+});
+
+
+
+// GET /users/:id - Get user by UUID
 router.get('/users/:id', authMiddleware, async (req, res) => {
   const id = req.params.id;
 
@@ -39,7 +58,6 @@ router.get('/users/:id', authMiddleware, async (req, res) => {
     res.status(500).json({ msg: 'Server error', error: err.message });
   }
 });
-
 
 
 
