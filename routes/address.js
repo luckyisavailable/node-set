@@ -8,9 +8,15 @@ router.get('/',  async (req, res) => {
   
   try {
     const categories = await Address.find().populate({
-    path: 'user',
+    path: 'user',                               // field name in table
     select: 'first_name last_name email -_id'   // include first_name, last_name, email; exclude _id
   });
+
+  /*Populate with multiple tables
+  .populate([
+    { path: 'author', select: 'name' },
+    { path: 'comments', select: 'text createdAt' }
+  ]); */
 
     if (!categories) {
       return res.status(404).json({ msg: 'Address not found' });
