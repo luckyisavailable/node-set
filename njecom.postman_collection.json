@@ -16,7 +16,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"username\": \"Test1\",\r\n  \"phone\": \"00202102020202\",\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"secure123\"\r\n}",
+							"raw": "{\r\n  \"first_name\": \"Test\",\r\n  \"last_name\": \"User\",\r\n  \"phone\": \"002021020202012\",\r\n  \"email\": \"test@example.com\",\r\n  \"password\": \"secure123\",\r\n  \"gender\": \"male\",\r\n  \"age\": \"28\",\r\n  \"city\": \"Mohali\",\r\n  \"state\": \"Punjab\"\r\n}\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -24,14 +24,42 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseURL}}/api/auth/signup",
+							"raw": "{{API_URL}}/api/auth/signup",
 							"host": [
-								"{{baseURL}}"
+								"{{API_URL}}"
 							],
 							"path": [
 								"api",
 								"auth",
 								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get-otp",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"reference_id\":\"123123123\",\r\n  \"phone\": \"002021020202012\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{API_URL}}/api/auth/get-otp",
+							"host": [
+								"{{API_URL}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"get-otp"
 							]
 						}
 					},
@@ -52,9 +80,9 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseURL}}/api/auth/login",
+							"raw": "{{API_URL}}/api/auth/login",
 							"host": [
-								"{{baseURL}}"
+								"{{API_URL}}"
 							],
 							"path": [
 								"api",
@@ -98,14 +126,54 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseURL}}/api/users/91fc3625-d3d8-4de9-80af-16f07b7a1e96",
+							"raw": "{{baseURL}}/api/users/68c3ce187756a44fd759164b",
 							"host": [
 								"{{baseURL}}"
 							],
 							"path": [
 								"api",
 								"users",
-								"91fc3625-d3d8-4de9-80af-16f07b7a1e96"
+								"68c3ce187756a44fd759164b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all users",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{AUTH_TOKEN}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"john@example.com\",\r\n  \"password\": \"secure123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/api/users",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"api",
+								"users"
 							]
 						}
 					},

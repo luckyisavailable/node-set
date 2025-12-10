@@ -12,6 +12,8 @@ const userSchema = new mongoose.Schema({
     password: { type: String, required: true },
     gender: { type: String, default:"male" },
     age: { type: Number, default:0 },
+    city: { type: String, default:'' },
+    state: { type: String, default:'' },
     status: { type: Boolean, default: false },
     current_balance: { type: Number, default: 0.00 }, 
     created_at: { type: Date, default: Date.now },
