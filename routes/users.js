@@ -1,7 +1,5 @@
 const express = require('express');
-const bcrypt = require('bcrypt');
 const authMiddleware = require('../middleware/auth');
-const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
 const multer = require('multer');
@@ -11,15 +9,11 @@ const router = express.Router();
 
 // GET /users/:id - Get user by UUID
 router.get('/users', authMiddleware, async (req, res) => {
-  const id = req.params.id;
-
   try {
     const users = await User.find();
-
     if (!users) {
       return res.status(404).json({ msg: 'User not found' });
     }
-
     res.json({users});
   } catch (err) {
     res.status(500).json({ msg: 'Server error', error: err.message });
@@ -31,29 +25,27 @@ router.get('/users', authMiddleware, async (req, res) => {
 // GET /users/:id - Get user by UUID
 router.get('/users/:id', authMiddleware, async (req, res) => {
   const id = req.params.id;
-
   try {
-    const user = await User.findById(id);
-
+    const user = await User.findById(id, { password: 0 });
     if (!user) {
       return res.status(404).json({ msg: 'User not found' });
     }
-
-    res.json({
-      _id: user._id,
-      username: user.username,
-      phone: user.phone,
-      email: user.email,
-      gender: user.gender,
-      age: user.age,
-      profile_image: user.profile_image,
-      is_email_verified: user.is_email_verified,
-      is_phone_verified: user.is_phone_verified,
-      current_balance: user.current_balance,
-      status: user.status,
-      created_at: user.created_at,
-      updated_at: user.updated_at
-    });
+    res.json(user);
+    // res.json({
+    //   _id: user._id,
+    //   username: user.username,
+    //   phone: user.phone,
+    //   email: user.email,
+    //   gender: user.gender,
+    //   age: user.age,
+    //   profile_image: user.profile_image,
+    //   is_email_verified: user.is_email_verified,
+    //   is_phone_verified: user.is_phone_verified,
+    //   current_balance: user.current_balance,
+    //   status: user.status,
+    //   created_at: user.created_at,
+    //   updated_at: user.updated_at
+    // });
   } catch (err) {
     res.status(500).json({ msg: 'Server error', error: err.message });
   }
