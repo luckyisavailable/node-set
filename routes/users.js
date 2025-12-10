@@ -21,12 +21,11 @@ router.get('/users', authMiddleware, async (req, res) => {
 });
 
 
-
 // GET /users/:id - Get user by UUID
 router.get('/users/:id', authMiddleware, async (req, res) => {
   const id = req.params.id;
   try {
-    const user = await User.findById(id, { password: 0 });
+    const user = await User.findById(id, { password: 0 }).populate('addresses');
     if (!user) {
       return res.status(404).json({ msg: 'User not found' });
     }

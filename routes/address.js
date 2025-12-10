@@ -7,7 +7,10 @@ const router = express.Router();
 router.get('/',  async (req, res) => {
   
   try {
-    const categories = await Address.find();
+    const categories = await Address.find().populate({
+    path: 'user',
+    select: 'first_name last_name email -_id'   // include first_name, last_name, email; exclude _id
+  });
 
     if (!categories) {
       return res.status(404).json({ msg: 'Address not found' });
@@ -21,13 +24,13 @@ router.get('/',  async (req, res) => {
 
 // addresses
 router.post('/', async (req, res) => {
-  const { user_id,full_name,phone,street,city,state,postal_code,country,type,is_default} = req.body;
+  const { user,full_name,phone,street,city,state,postal_code,country,type,is_default} = req.body;
 
   try {
     const existingAddress = await Address.findOne({ full_name });
     if (existingAddress) return res.status(400).json({ msg: 'Address already exists' });
 
-    const address = new Address({ user_id,full_name,phone,street,city,state,postal_code,country,type,is_default });
+    const address = new Address({ user,full_name,phone,street,city,state,postal_code,country,type,is_default });
 
     const data=await address.save();
     res.status(200).json({message: 'Address created successfully', address: data });
